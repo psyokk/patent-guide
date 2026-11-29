@@ -81,7 +81,7 @@ export default function Timeline() {
     <section
       id="timeline"
       ref={container}
-      className="scroll-mt-0 bg-navy-950 px-6 py-24 text-white sm:py-32"
+      className="scroll-mt-0 overflow-x-clip bg-navy-950 px-6 py-24 text-white sm:py-32"
     >
       <div className="mx-auto max-w-3xl">
         <div className="tl-heading mb-16 text-center">
