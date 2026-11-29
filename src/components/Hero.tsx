@@ -1,91 +1,67 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import HeroVisual from "./HeroVisual";
+import { TOTAL_STEPS } from "@/lib/guide-data";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function Hero() {
+  const reduce = useReducedMotion();
+  const rise = (delay: number) =>
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0, y: 14 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.7, delay, ease },
+        };
+
   return (
-    <section className="relative overflow-hidden bg-navy-950 text-white">
-      {/* 배경 빛 */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-40 right-[-10%] h-[36rem] w-[36rem] rounded-full bg-accent/20 blur-[120px]"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute bottom-[-30%] left-[-10%] h-[30rem] w-[30rem] rounded-full bg-navy-700/60 blur-[120px]"
-      />
-
-      <div className="relative mx-auto grid min-h-[92svh] max-w-6xl items-center gap-12 px-6 py-24 md:grid-cols-[1.1fr_1fr]">
+    <section className="graph-paper relative overflow-hidden border-b border-rule">
+      <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-12 sm:px-6 sm:pb-24 sm:pt-16 md:min-h-[calc(92svh-4rem)] md:grid-cols-[1.05fr_1fr] md:gap-10 lg:gap-16">
         <div>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease }}
-            className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-sm text-white/80"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-            3분 특허 자가진단
-          </motion.p>
-
           <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1, ease }}
-            className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl md:text-6xl"
+            {...rise(0)}
+            className="font-serif text-[2.6rem] font-black leading-[1.18] text-ink sm:text-6xl lg:text-[4.25rem]"
           >
-            당신의 아이디어,
+            내 아이디어,
             <br />
-            <span className="text-accent">지킬 수 있을까요?</span>
+            특허 받을 수
+            <br />
+            있을까?
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.25, ease }}
-            className="mt-6 max-w-md text-lg leading-relaxed text-white/70"
+            {...rise(0.12)}
+            className="mt-7 max-w-[30rem] text-lg leading-[1.75] text-ink-2"
           >
-            몇 가지 질문에 답하면 내 아이디어에 맞는 보호 수단과
-            지금 해야 할 일을 알려드려요.
+            특허, 디자인권, 상표권 중 무엇이 맞는지 고르고 특허 요건을 하나씩
+            점검해요. 마지막에는 지금 해야 할 일을 정리한 결과 통지서를 받아요.
           </motion.p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4, ease }}
-            className="mt-10 flex flex-wrap gap-3"
-          >
+          <motion.div {...rise(0.24)} className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
             <a
               href="#diagnosis"
-              className="group inline-flex items-center gap-2 rounded-full bg-accent px-7 py-4 font-semibold text-navy-950 transition hover:shadow-[0_0_40px_rgb(255_181_71/0.45)]"
+              className="inline-flex items-center rounded-lg bg-ink px-6 py-3.5 font-semibold text-paper transition-colors hover:bg-pen"
             >
-              진단 시작하기
-              <span className="transition-transform group-hover:translate-x-1">→</span>
+              자가진단 시작하기
             </a>
             <a
               href="#timeline"
-              className="inline-flex items-center rounded-full border border-white/20 px-7 py-4 font-medium text-white/90 transition hover:bg-white/10"
+              className="font-medium text-ink underline decoration-rule decoration-2 underline-offset-[6px] transition-colors hover:decoration-pen"
             >
-              출원 절차 보기
+              출원 절차 먼저 보기
             </a>
           </motion.div>
+
+          <motion.p {...rise(0.32)} className="mt-5 text-sm text-ink-3">
+            질문 {TOTAL_STEPS}개, 3분 정도 걸려요. 입력한 내용은 어디에도 저장되지 않아요.
+          </motion.p>
         </div>
 
-        {/* Spline 3D (scene URL이 없거나 모바일이면 SVG 전구) */}
         <HeroVisual />
       </div>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2 }}
-        className="absolute inset-x-0 bottom-8 flex justify-center text-xs tracking-widest text-white/40"
-        aria-hidden
-      >
-        SCROLL
-      </motion.div>
     </section>
   );
 }

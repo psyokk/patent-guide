@@ -1,8 +1,8 @@
 "use client";
 
 import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import Bulb from "./Bulb";
+import { useReducedMotion } from "motion/react";
+import PatentFigure from "./PatentFigure";
 
 // Spline 런타임은 용량이 커서, 실제로 필요할 때만 불러온다
 const Spline = lazy(() => import("@splinetool/react-spline"));
@@ -12,8 +12,9 @@ const SCENE_URL = process.env.NEXT_PUBLIC_SPLINE_SCENE;
 
 /**
  * 히어로 오른쪽 비주얼.
- * - 데스크톱 + 모션 허용 + scene URL이 있으면 Spline 3D를 불러온다.
- * - 로딩 중이거나, 모바일이거나, 불러오기에 실패하면 SVG 전구를 보여준다.
+ * - 기본은 특허 도면 스타일 그림(PatentFigure).
+ * - 데스크톱 + 모션 허용 + scene URL이 있으면 Spline 3D를 불러와 그림 대신 보여준다.
+ * - 로딩 중이거나 불러오기에 실패하면 그림을 그대로 둔다.
  */
 export default function HeroVisual() {
   const reduce = useReducedMotion();
@@ -33,22 +34,11 @@ export default function HeroVisual() {
   const showSpline = wantsSpline && !failed && SCENE_URL;
 
   return (
-    <div className="relative mx-auto aspect-square w-64 sm:w-80 md:w-full md:max-w-[480px]">
-      {/* SVG 전구: 기본 / 로딩 중 / 실패 시 */}
+    <div className="relative w-full">
       <div
-        className={`absolute inset-[10%] transition-opacity duration-700 ${
-          showSpline && loaded ? "opacity-0" : "opacity-100"
-        }`}
-        aria-hidden
+        className={`transition-opacity duration-700 ${showSpline && loaded ? "opacity-0" : "opacity-100"}`}
       >
-        <motion.div
-          animate={reduce ? undefined : { y: [0, -18, 0] }}
-          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute inset-0"
-        >
-          <div className="absolute inset-[18%] rounded-full bg-accent/40 blur-3xl" />
-          <Bulb />
-        </motion.div>
+        <PatentFigure />
       </div>
 
       {showSpline && (

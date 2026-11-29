@@ -1,24 +1,40 @@
 @import "tailwindcss";
 
-:root {
-  --background: #f6f7fb;
-  --foreground: #0f1b33;
-}
+/*
+ * 디자인 토큰
+ * - 종이(paper): 트레이싱지 같은 차가운 흰색
+ * - 잉크(ink): 서식에 쓰는 청흑색 만년필 잉크
+ * - 펜(pen): 클릭할 수 있는 것에만 쓰는 볼펜 파랑
+ * - 인주(seal): 결과 도장과 '걸림돌' 표시에만 쓰는 붉은색
+ */
+@theme {
+  --color-paper: #f2f4f7;
+  --color-sheet: #ffffff;
+  --color-ink: #131d45;
+  --color-ink-2: #4a5373;
+  --color-ink-3: #6f7894;
+  --color-rule: #d6dbe5;
+  --color-pen: #2b47c4;
+  --color-pen-soft: #e6eafb;
+  --color-seal: #b8372a;
+  --color-ok: #1f6f4a;
+  --color-ok-soft: #e3f1ea;
+  --color-check: #95600a;
+  --color-check-soft: #f8eedc;
+  --color-risk: #b8372a;
+  --color-risk-soft: #f8e5e2;
+  --color-night: #111a3e;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-navy-950: #081226;
-  --color-navy-900: #0f1f3d;
-  --color-navy-800: #1a2d55;
-  --color-navy-700: #2a4173;
-  --color-accent: #ffb547;
-  --color-accent-soft: #fff1da;
-  --font-sans: var(--font-noto-sans-kr), system-ui, sans-serif;
+  --font-sans:
+    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-serif:
+    var(--font-serif-kr), "Nanum Myeongjo", "AppleMyungjo", "Batang", serif;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -28,30 +44,82 @@ html {
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-paper);
+  color: var(--color-ink);
   font-family: var(--font-sans);
+  font-feature-settings: "ss06";
   word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 헤드라인용 명조: 공문서 느낌, 자간을 살짝 좁힘 */
+.font-serif {
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: var(--color-pen-soft);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-pen);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* 히어로 배경: 아주 옅은 모눈 (도면 용지) */
+.graph-paper {
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(rgb(43 71 196 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(43 71 196 / 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: -1px -1px;
 }
 
 /* 출원 절차 타임라인: 스크롤로 도달한 단계 강조 (GSAP가 is-active 클래스를 붙임) */
 .tl-dot {
   transition:
     background-color 0.4s ease,
-    box-shadow 0.4s ease,
-    transform 0.4s ease;
+    color 0.4s ease,
+    border-color 0.4s ease;
 }
 .tl-step.is-active .tl-dot {
-  background-color: var(--color-accent);
-  box-shadow: 0 0 0 6px rgb(255 181 71 / 0.25);
-  transform: scale(1.15);
+  background-color: var(--color-paper);
+  border-color: var(--color-paper);
+  color: var(--color-night);
 }
-.tl-step .tl-card {
-  transition:
-    border-color 0.4s ease,
-    background-color 0.4s ease;
+.tl-when {
+  transition: color 0.4s ease;
 }
-.tl-step.is-active .tl-card {
-  border-color: rgb(255 181 71 / 0.5);
-  background-color: rgb(255 255 255 / 0.08);
+.tl-step.is-active .tl-when {
+  color: var(--color-paper);
+}
+
+/* 결과 통지서 인쇄: 통지서만 남기고 나머지는 숨김 */
+@media print {
+  @page {
+    margin: 16mm;
+  }
+  body {
+    background: #fff;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    inset: 0 0 auto 0;
+    box-shadow: none !important;
+    border: 0 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
 }
